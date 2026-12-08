@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wall Clock</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101827, #263c55, #111827);
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 35px;
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #aebdce;
+            margin-bottom: 30px;
+        }
+
+        .clock {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            margin: auto;
+            position: relative;
+            background: radial-gradient(circle, #263b50, #111d2d);
+            border: 8px solid #8ca9c6;
+            box-shadow: 0 0 25px rgba(80,180,255,0.25),
+                        inset 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .number span {
+            display: inline-block;
+        }
+
+        .n1 { transform: rotate(30deg); }
+        .n1 span { transform: rotate(-30deg); }
+
+        .n2 { transform: rotate(60deg); }
+        .n2 span { transform: rotate(-60deg); }
+
+        .n3 { transform: rotate(90deg); }
+        .n3 span { transform: rotate(-90deg); }
+
+        .n4 { transform: rotate(120deg); }
+        .n4 span { transform: rotate(-120deg); }
+
+        .n5 { transform: rotate(150deg); }
+        .n5 span { transform: rotate(-150deg); }
+
+        .n6 { transform: rotate(180deg); }
+        .n6 span { transform: rotate(-180deg); }
+
+        .n7 { transform: rotate(210deg); }
+        .n7 span { transform: rotate(-210deg); }
+
+        .n8 { transform: rotate(240deg); }
+        .n8 span { transform: rotate(-240deg); }
+
+        .n9 { transform: rotate(270deg); }
+        .n9 span { transform: rotate(-270deg); }
+
+        .n10 { transform: rotate(300deg); }
+        .n10 span { transform: rotate(-300deg); }
+
+        .n11 { transform: rotate(330deg); }
+        .n11 span { transform: rotate(-330deg); }
+
+        .n12 { transform: rotate(0deg); }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 10px;
+            transform: translateX(-50%) rotate(0deg);
+        }
+
+        .hour {
+            width: 7px;
+            height: 65px;
+            background: white;
+            z-index: 3;
+        }
+
+        .minute {
+            width: 5px;
+            height: 90px;
+            background: #55c7ff;
+            z-index: 4;
+        }
+
+        .second {
+            width: 2px;
+            height: 105px;
+            background: #ff5555;
+            z-index: 5;
+        }
+
+        .center {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ff5555;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+        }
+
+        .digital-time {
+            margin-top: 30px;
+            font-size: 38px;
+            font-weight: bold;
+            color: #55c7ff;
+            letter-spacing: 2px;
+        }
+
+        .date {
+            margin-top: 12px;
+            font-size: 17px;
+            color: #c5d4e3;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #8297ad;
+        }
+
+        @media(max-width: 400px) {
+            .clock {
+                width: 230px;
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>MY WALL CLOCK</h1>
+        <p class="subtitle">Time is precious. Make every second count.</p>
+
+        <div class="clock">
+
+            <div class="number n12"><span>12</span></div>
+            <div class="number n1"><span>1</span></div>
+            <div class="number n2"><span>2</span></div>
+            <div class="number n3"><span>3</span></div>
+            <div class="number n4"><span>4</span></div>
+            <div class="number n5"><span>5</span></div>
+            <div class="number n6"><span>6</span></div>
+            <div class="number n7"><span>7</span></div>
+            <div class="number n8"><span>8</span></div>
+            <div class="number n9"><span>9</span></div>
+            <div class="number n10"><span>10</span></div>
+            <div class="number n11"><span>11</span></div>
+
+            <div class="hand hour" id="hour"></div>
+            <div class="hand minute" id="minute"></div>
+            <div class="hand second" id="second"></div>
+
+            <div class="center"></div>
+
+        </div>
+
+        <div class="digital-time" id="digitalTime">00:00:00</div>
+
+        <div class="date" id="date"></div>
+
+        <div class="footer">
+            Powered by Python Flask & Docker
+        </div>
+
+    </div>
+
+    <script>
+        function updateClock() {
+
+            const now = new Date();
+
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            const secondRotation = seconds * 6;
+            const minuteRotation = minutes * 6 + seconds * 0.1;
+            const hourRotation = (hours % 12) * 30 + minutes * 0.5;
+
+            document.getElementById("second").style.transform =
+                `translateX(-50%) rotate(${secondRotation}deg)`;
+
+            document.getElementById("minute").style.transform =
+                `translateX(-50%) rotate(${minuteRotation}deg)`;
+
+            document.getElementById("hour").style.transform =
+                `translateX(-50%) rotate(${hourRotation}deg)`;
+
+            document.getElementById("digitalTime").textContent =
+                now.toLocaleTimeString("en-IN", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                });
+
+            document.getElementById("date").textContent =
+                now.toLocaleDateString("en-IN", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
